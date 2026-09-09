@@ -1,11 +1,14 @@
-const CACHE_NAME = "aquarium-log-v3";
+const CACHE_NAME = "aquarium-log-v4";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./app-date.js",
   "./manifest.webmanifest",
   "./favicon.png",
+  "./assets/icon-192.png",
+  "./assets/icon-512.png",
   "./apple-touch-icon.png",
   "./apple-touch-icon-precomposed.png"
 ];
