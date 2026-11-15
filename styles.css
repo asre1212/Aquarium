@@ -46,9 +46,9 @@ button {
 
 .app-shell {
   width: min(100%, 760px);
-  min-height: 100vh;
+  min-height: 100vh;min-height: 100dvh;
   margin: 0 auto;
-  padding: max(16px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+  padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
 }
 
 .topbar {
