@@ -1,7 +1,8 @@
-const CACHE_NAME = "aquarium-log-v5";
+const CACHE_NAME = "aquarium-log-v6";
 const ASSETS = [
   "./",
   "./index.html",
+  "./auto-backup.js",
   "./styles.css",
   "./app.js",
   "./app-date.js",

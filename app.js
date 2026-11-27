@@ -116,6 +116,29 @@ const els = {
   toastUndo: document.getElementById("toastUndo")
 };
 
+const autoBackup = globalThis.AutoBackup?.create({id: "freshwater-aquarium-log", name: "Aquarium Log",
+read: () => ({parameters: state.parameters, readings: state.readings, events: state.events, notes: state.notes}),
+  validate(data) {
+    if (![data?.parameters, data?.readings, data?.events].every(Array.isArray) || typeof data.notes !== "string") throw Error("Invalid aquarium backup.");
+    const clean = sanitizeImport(data);
+    if (!clean || ["parameters", "readings", "events"].some(key => clean[key].length !== data[key].length)) throw Error("Invalid aquarium backup.");
+    return clean;
+  },
+  apply(clean) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({...state, ...clean}));
+    captureUndo("Auto Backup restored");
+    if (editingReadingId) cancelReadingEdit();
+    if (editingEventId) cancelEventEdit();
+    Object.assign(state, clean);
+    els.notesArea.value = state.notes || "";
+    expandedParamId = null;
+    timelineShown = TIMELINE_PAGE;
+    render();
+    return true;
+  }
+});
+{ const button = document.getElementById("autoBackupButton");
+if (button && autoBackup) { button.hidden = false; button.addEventListener("click", () => autoBackup.open()); } }
 initialise();
 
 function initialise() {
@@ -185,6 +208,7 @@ function loadState() {
 
 function persist() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  autoBackup?.capture();
 }
 
 function today() {
